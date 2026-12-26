@@ -209,6 +209,8 @@ ul.rows { list-style: none; padding: 0; }
 
 /* guide pages */
 .guide { max-width: 47rem; margin-inline: auto; padding: clamp(1.5rem, 5vw, 3.5rem) var(--gutter) 0; }
+/* Keep a short option with its leading dashes when a command wraps. */
+.guide .flag { white-space: nowrap; }
 .guide h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.02; }
 .guide h2 { font-size: 1.75rem; margin-top: 3rem; }
 .guide h3 { font-size: 1.3rem; margin-top: 1.9rem; }
@@ -228,6 +230,12 @@ th, td { text-align: left; vertical-align: top; padding: 0.6rem 1rem 0.6rem 0; b
 thead th { border-bottom: 1.5px solid var(--line-strong); }
 td code, th code { overflow-wrap: normal; }
 th code { white-space: nowrap; }
+
+/* Narrow guide columns need room for the copy button and long options. */
+@media (max-width: 47rem) {
+  .guide pre { white-space: pre-wrap; }
+  .guide pre code { overflow-wrap: anywhere; }
+}
 
 /* On phones a table turns into labelled blocks, so nothing scrolls sideways. */
 @media (max-width: 39.99rem) {
