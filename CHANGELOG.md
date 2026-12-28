@@ -18,6 +18,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `loadcap run` now rejects negative, NaN and infinite values for `--cpu`, `--ram`, `--vram` and `--est` before starting a coordinator or command.
 - `loadcap uninstall --purge` now reports incomplete data folder removal and exits with status 1 if files remain.
 - `loadcap awake --` now reports a missing command instead of silently starting a timed keep-awake session.
 - The agent hook now waits up to 3 seconds for the coordinator instead of 1, so heavy commands still queue when the machine is overloaded and slow to answer.
